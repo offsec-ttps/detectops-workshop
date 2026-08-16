@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detection Engineering in the Open — Live Workshop | DetectOps</title>
+<meta name="description" content="Two live sessions, one curriculum. A free live workshop on detection engineering with DetectOps OS + Toolkit.">
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --border: #232c38;
+    --text: #e6edf3;
+    --muted: #94a3b8;
+    --accent: #4fd1c5;
+    --accent-dark: #2c9c92;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  header { margin-bottom: 32px; }
+  .kicker { color: var(--accent); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: 32px; margin: 8px 0 12px; line-height: 1.2; }
+  .subhead { color: var(--muted); font-size: 17px; margin-bottom: 24px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .badge { border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--muted); }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin: 0 0 14px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=email], textarea {
+    width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #0e141c; color: var(--text); font-size: 15px; font-family: inherit;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .session-options { display: flex; flex-direction: column; gap: 10px; }
+  .session-option {
+    display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px; cursor: pointer;
+  }
+  .session-option input { margin-top: 3px; }
+  .session-option .label { font-weight: 600; }
+  .session-option .times { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  button {
+    margin-top: 22px; width: 100%; padding: 14px; border: none; border-radius: 8px;
+    background: var(--accent); color: #06201d; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); color: #fff; }
+  .status { margin-top: 14px; font-size: 14px; color: var(--muted); display: none; }
+  .status.show { display: block; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 32px; text-align: center; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">DetectOps &middot; Free Live Workshop</div>
+    <h1>Detection Engineering in the Open: a live workshop with DetectOps OS + Toolkit</h1>
+    <p class="subhead">Two live sessions, one curriculum. Built for SOC analysts and detection engineers who are tired of rules that rot in 90 days.</p>
+    <div class="badge-row">
+      <span class="badge">90 minutes, live</span>
+      <span class="badge">Free</span>
+      <span class="badge">Live Q&amp;A</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>What you'll leave with</h2>
+    <ul>
+      <li>A completed telemetry map for one real ATT&amp;CK technique</li>
+      <li>A working Sigma rule you wrote and tested yourself — including a false negative you found and fixed live</li>
+      <li>A filled-out coverage record: mapping, confidence, limitation, owner, next action</li>
+      <li>A repeatable five-stage method (Threat &rarr; Attack &rarr; Telemetry &rarr; Detection &rarr; Validation &rarr; Coverage) for your own techniques list</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Reserve your seat</h2>
+    <form id="reg-form">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="org">Organization <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="text" id="org" name="org">
+
+      <label>Pick a session</label>
+      <div class="session-options">
+        <label class="session-option">
+          <input type="radio" name="session" value="Session A — Thu 10 Sep, 7:00–8:30 PM IST" required>
+          <span>
+            <span class="label">Session A — APAC / India / UAE</span>
+            <div class="times">Thu 10 Sep, 7:00–8:30 PM IST (9:30–11:00 AM ET / 3:30–5:00 PM CET / 3:00–4:30 PM Gulf)</div>
+          </span>
+        </label>
+        <label class="session-option">
+          <input type="radio" name="session" value="Session B — Wed 9 Sep, 5:00–6:30 PM CET" required>
+          <span>
+            <span class="label">Session B — US / Europe</span>
+            <div class="times">Wed 9 Sep, 5:00–6:30 PM CET (11:00 AM–12:30 PM ET / 8:00–9:30 AM PT)</div>
+          </span>
+        </label>
+        <label class="session-option">
+          <input type="radio" name="session" value="Waitlist — neither time works">
+          <span>
+            <span class="label">Neither time works — waitlist me</span>
+            <div class="times">We'll reach out if we schedule a third informal slot</div>
+          </span>
+        </label>
+      </div>
+
+      <label for="pain">What's your biggest detection-engineering pain point?</label>
+      <textarea id="pain" name="pain" placeholder="e.g. rules that fire without us knowing why, no way to test coverage, alert fatigue..."></textarea>
+
+      <button type="submit">Reserve your seat</button>
+      <div class="hint">Submitting opens your email client with your registration pre-filled — confirm send to complete it. No account needed.</div>
+      <div class="status" id="form-status"></div>
+    </form>
+  </section>
+
+  <footer>
+    Part of the <a href="https://github.com/offsec-ttps/DetectOps-OS">DetectOps</a> open-source Detection Engineering ecosystem &middot; RuSecure
+  </footer>
+</div>
+
+<script>
+  document.getElementById('reg-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var name = f.name.value.trim();
+    var email = f.email.value.trim();
+    var org = f.org.value.trim();
+    var session = f.session.value;
+    var pain = f.pain.value.trim();
+
+    var subject = 'DetectOps Workshop Registration — ' + name;
+    var body = [
+      'Name: ' + name,
+      'Email: ' + email,
+      'Org: ' + (org || '(not provided)'),
+      'Session: ' + session,
+      'Pain point: ' + (pain || '(not provided)')
+    ].join('\n');
+
+    var mailto = 'mailto:letsbuildsomethingusingai@gmail.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+
+    window.location.href = mailto;
+
+    var status = document.getElementById('form-status');
+    status.textContent = 'Opening your email client to send your registration. If nothing opened, email letsbuildsomethingusingai@gmail.com directly with the details above.';
+    status.classList.add('show');
+  });
+</script>
+</body>
+</html>
